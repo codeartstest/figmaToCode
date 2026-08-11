@@ -1,26 +1,48 @@
+import { Box, Button, Container, Typography } from '@mui/material';
+import { ThemeProvider } from './theme/ThemeProvider';
+import { useColorMode } from './theme/colorMode';
+
 /**
- * Nexus root application component.
+ * Temporary theme smoke-test surface.
  *
- * Theme wiring (T1.2), routing (Issue 2), and page composition are layered
- * in by subsequent tasks. This file is intentionally minimal at the scaffold
- * stage so that T1.1 acceptance (`tsc --noEmit`, `npm run lint`, `npm run dev`)
- * is verifiable before any design-system code is introduced.
+ * Real routing + Navbar/Footer arrive in Issue 2 (PageShell). Until then this
+ * proves the ThemeProvider, palette.mode switching, typography variants, and
+ * token-only styling all work in BOTH light and dark (T1.2 acceptance).
  */
-export default function App() {
+function ThemeSmokeTest() {
+  const { mode, toggleMode } = useColorMode();
   return (
-    <div
-      style={{
+    <Container
+      maxWidth={false}
+      sx={{
         minHeight: '100vh',
         display: 'flex',
+        flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily: '"Inter", system-ui, sans-serif',
+        gap: 3,
+        py: 8,
       }}
     >
-      <main>
-        <h1>Nexus</h1>
-        <p>Scaffold ready — design-system foundation loading.</p>
-      </main>
-    </div>
+      <Typography variant="hero" align="center" sx={{ color: 'text.primary' }}>
+        Nexus
+      </Typography>
+      <Typography variant="subtitle1" align="center" sx={{ color: 'text.secondary' }}>
+        Design-system foundation — theme mode: <strong>{mode}</strong>
+      </Typography>
+      <Button variant="contained" onClick={toggleMode}>
+        Toggle theme
+      </Button>
+    </Container>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <Box sx={{ bgcolor: 'background.default' }}>
+        <ThemeSmokeTest />
+      </Box>
+    </ThemeProvider>
   );
 }
