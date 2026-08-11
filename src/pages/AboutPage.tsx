@@ -1,26 +1,20 @@
-import { Typography } from '@mui/material';
-import { Section } from '../components/primitives/Section';
-import { SectionHeading } from '../components/primitives/SectionHeading';
-import { Container } from '../components/primitives/Container';
+import { Philosophy } from '../sections/Philosophy';
+import { Stats } from '../sections/Stats';
+import { Team } from '../sections/Team';
 
 /**
- * AboutPage stub (`/about`) — placeholder until Issue 5 ships the real About
- * page (Philosophy + Stats row + Team grid per requirement.md §3 / FR-06..FR-08).
- * Replaced wholesale by Issue 5.
+ * AboutPage (`/about`) — Philosophy + Stats row + Team grid (FR-06/07/08, S-06/07/08).
+ *
+ * Section order per requirement.md §3: Philosophy ("Built by engineers, for
+ * engineers") -> Stats row (4 company stats, count-up on scroll) -> Team grid
+ * (4 members). Navbar + Footer are rendered by the PageShell layout route.
  */
 export default function AboutPage() {
   return (
-    <Section spacing="lg">
-      <Container>
-        <SectionHeading
-          eyebrow="About"
-          title="Built by engineers, for engineers"
-          subtitle="Philosophy, company stats, and the team grid arrive in Issue 5."
-        />
-        <Typography variant="body1" sx={{ mt: 4, color: 'text.secondary' }}>
-          Coming in Issue 5.
-        </Typography>
-      </Container>
-    </Section>
+    <>
+      <Philosophy />
+      <Stats />
+      <Team />
+    </>
   );
 }
