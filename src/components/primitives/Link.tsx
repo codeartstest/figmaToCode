@@ -15,7 +15,7 @@ const LinkRoot = styled(MuiLink, { name: 'NexusLink' })(({ theme }) => ({
   textDecoration: 'none',
   cursor: 'pointer',
   ':hover': { color: theme.palette.primary.main },
-  ':focus-visible': { outline: `2px solid ${theme.palette.nexus.accent.primary}` },
+  // Focus ring handled globally in CssBaseline.
 }));
 
 export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(

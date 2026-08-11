@@ -31,7 +31,7 @@ const ButtonRoot = styled(MuiButton, {
   textTransform: 'none',
   ...(nexusVariant === 'primary' && {
     ':hover': { boxShadow: 'none', backgroundColor: theme.palette.primary.dark },
-    ':focus-visible': { outline: `2px solid ${theme.palette.nexus.accent.primary}` },
+    // Focus ring handled globally in CssBaseline.
   }),
   ...(nexusVariant === 'secondary' && {
     borderWidth: 1,

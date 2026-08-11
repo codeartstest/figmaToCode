@@ -16,5 +16,5 @@ export const IconButton = styled(MuiIconButton, {
   borderRadius: radius.md2,
   color: theme.palette.text.secondary,
   ':hover': { bgcolor: theme.palette.nexus.bg.subtle, color: theme.palette.text.primary },
-  ':focus-visible': { outline: `2px solid ${theme.palette.nexus.accent.primary}` },
+  // Focus ring handled globally in CssBaseline (2px accent outline).
 }));
