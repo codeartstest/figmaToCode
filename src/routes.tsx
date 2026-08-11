@@ -1,0 +1,41 @@
+import { PageShell } from './components/layout/PageShell';
+import HomePage from './pages/HomePage';
+import PricingPage from './pages/PricingPage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+import CatalogPage from './pages/CatalogPage';
+import NotFoundPage from './pages/NotFoundPage';
+
+/**
+ * Nexus route table (T2.1 / FR-01).
+ *
+ * `PageShell` is the layout route element: it renders Navbar + `<Outlet />` +
+ * Footer, so every child route inherits the chrome. Active-link highlighting
+ * lives in Navbar via `useLocation` + `aria-current="page"`.
+ *
+ * Routes (requirement.md §3):
+ *   `/`            -> HomePage      (Issue 3 fills this in)
+ *   `/pricing`     -> PricingPage   (Issue 4)
+ *   `/about`       -> AboutPage     (Issue 5)
+ *   `/contact`     -> ContactPage   (Issue 6)
+ *   `/dev/catalog` -> CatalogPage   (Issue 7 — dev-only, not linked)
+ *   `*`            -> NotFoundPage  (404)
+ *
+ * Extracted into its own module so `App.tsx` builds a `BrowserRouter` for
+ * production while tests build a `MemoryRouter` from the same definition
+ * (T2.3) — single source of truth for the route table.
+ */
+export const routes = [
+  {
+    path: '/',
+    element: <PageShell />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: 'pricing', element: <PricingPage /> },
+      { path: 'about', element: <AboutPage /> },
+      { path: 'contact', element: <ContactPage /> },
+      { path: 'dev/catalog', element: <CatalogPage /> },
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+];

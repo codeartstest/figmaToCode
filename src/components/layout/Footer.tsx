@@ -111,7 +111,7 @@ export function Footer({ content = DEFAULT_FOOTER, sx }: FooterProps) {
                 {column.heading}
               </Typography>
               {column.links.map((link) => (
-                <FooterLink key={link.href} to={link.href}>
+                <FooterLink key={link.label} to={link.href}>
                   {link.label}
                 </FooterLink>
               ))}
