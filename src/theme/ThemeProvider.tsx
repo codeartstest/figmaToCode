@@ -5,10 +5,10 @@ import {
   createTheme,
   type Theme,
 } from '@mui/material';
-import { darkPalette, lightPalette, radius } from './palette';
+import { darkPalette, lightPalette } from './palette';
 import { typography } from './typography';
 import { createShadows } from './shadows';
-import { darkNexus, lightNexus } from './tokens';
+import { darkNexus, lightNexus, radius } from './tokens';
 import {
   PREFERS_DARK_QUERY,
   THEME_STORAGE_KEY,
@@ -56,7 +56,7 @@ function buildTheme(mode: ThemeMode): Theme {
     typography,
     shadows: createShadows(mode),
     shape: { borderRadius: radius.lg },
-    radius,
+
     components: {
       MuiCssBaseline: {
         styleOverrides: {

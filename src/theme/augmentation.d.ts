@@ -1,13 +1,14 @@
 /**
  * MUI theme module augmentations.
  *
- * Surfaces the custom Nexus palette namespace (`theme.palette.nexus.*`), the
- * Figma radius scale (`theme.radius.*`), and the custom typography variants
- * (`<Typography variant="hero">` etc.) so component code stays type-safe with
- * zero `any` (NFR-05) and consumes tokens only (AC-03).
+ * Surfaces the custom Nexus palette namespace (`theme.palette.nexus.*`) and the
+ * custom typography variants (`<Typography variant="hero">` etc.) so component
+ * code stays type-safe with zero `any` (NFR-05) and consumes tokens only
+ * (AC-03). The Figma radius scale is consumed as an imported constant from
+ * tokens.ts (see primitives), which is equally token-sourced.
  */
 import type { CSSProperties } from 'react';
-import type { NexusPalette, NexusRadius } from './tokens';
+import type { NexusPalette } from './tokens';
 
 declare module '@mui/material/styles' {
   interface Palette {
@@ -15,13 +16,6 @@ declare module '@mui/material/styles' {
   }
   interface PaletteOptions {
     nexus?: NexusPalette;
-  }
-
-  interface Theme {
-    radius: NexusRadius;
-  }
-  interface ThemeOptions {
-    radius?: NexusRadius;
   }
 
   interface TypographyVariants {

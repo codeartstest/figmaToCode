@@ -1,5 +1,5 @@
 import type { PaletteOptions } from '@mui/material/styles';
-import { darkNexus, lightNexus, radius } from './tokens';
+import { darkNexus, lightNexus } from './tokens';
 
 /**
  * MUI palette mapping for the Nexus light + dark themes.
@@ -68,5 +68,3 @@ export const darkPalette: PaletteOptions = {
   info: { main: '#38BDF8', contrastText: '#0F172A' },
   nexus: darkNexus,
 };
-
-export { radius };
