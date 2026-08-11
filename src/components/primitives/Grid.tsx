@@ -17,5 +17,12 @@ export const Grid = forwardRef<HTMLDivElement, GridProps>(function Grid(
   { spacing = 3, sx, ...props },
   ref,
 ) {
-  return <GridRoot ref={ref} spacing={spacing} sx={sx} {...props} />;
+  return (
+    <GridRoot
+      ref={ref}
+      spacing={props.container ? spacing : undefined}
+      sx={sx}
+      {...props}
+    />
+  );
 });
