@@ -1,28 +1,23 @@
-import { Typography } from '@mui/material';
-import { Section } from '../components/primitives/Section';
-import { SectionHeading } from '../components/primitives/SectionHeading';
-import { Container } from '../components/primitives/Container';
+import { Hero } from '../sections/Hero';
+import { TrustedBy } from '../sections/TrustedBy';
+import { Features } from '../sections/Features';
 
 /**
- * HomePage stub (`/`) — placeholder until Issue 3 ships the real Home page
- * (Hero + Trusted-by + Features per requirement.md §3 / FR-02..FR-04).
+ * HomePage (`/`) — Issue 3 (FR-02 / AC-01 / T3.4 #256).
+ *
+ * Composes the three home sections in order per requirement.md §3:
+ *   Hero -> Trusted-by (6 logos) -> Features (3 cards).
  *
  * Renders inside `PageShell` (Navbar + Outlet + Footer) so navigation + theme
- * toggle already work end-to-end. Replaced wholesale by Issue 3.
+ * toggle are inherited. All content is realistic typed mock data from
+ * `src/data/{hero,trustedBy,features}.ts` (no `any`, no backend).
  */
 export default function HomePage() {
   return (
-    <Section spacing="lg">
-      <Container>
-        <SectionHeading
-          eyebrow="Home"
-          title="Nexus — Home"
-          subtitle="Hero, Trusted-by, and Features sections arrive in Issue 3."
-        />
-        <Typography variant="body1" sx={{ mt: 4, color: 'text.secondary' }}>
-          Coming in Issue 3.
-        </Typography>
-      </Container>
-    </Section>
+    <>
+      <Hero />
+      <TrustedBy />
+      <Features />
+    </>
   );
 }

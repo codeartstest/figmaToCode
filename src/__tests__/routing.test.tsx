@@ -48,7 +48,13 @@ function getNavLink(label: string): HTMLElement {
 describe('Routing — each route renders the correct page stub (T2.3a)', () => {
   it('renders HomePage at "/"', () => {
     renderApp('/');
-    expect(screen.getByRole('heading', { name: 'Nexus — Home' })).toBeInTheDocument();
+    // Issue 3 replaced the stub with the real Hero (H1 = hero title).
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Ship faster with the platform engineers trust',
+      }),
+    ).toBeInTheDocument();
   });
 
   it('renders PricingPage at "/pricing"', () => {
