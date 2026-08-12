@@ -53,8 +53,10 @@ describe('Routing — each route renders the correct page stub (T2.3a)', () => {
 
   it('renders PricingPage at "/pricing"', () => {
     renderApp('/pricing');
+    // Issue 4 replaced the stub with the real Pricing section; the H2 now
+    // reads "Simple, transparent pricing" (src/sections/Pricing.tsx).
     expect(
-      screen.getByRole('heading', { name: 'Simple, flexible pricing' }),
+      screen.getByRole('heading', { name: 'Simple, transparent pricing' }),
     ).toBeInTheDocument();
   });
 
