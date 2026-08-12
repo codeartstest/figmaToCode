@@ -39,10 +39,16 @@ const NAV_LINKS = [
   { label: 'Contact', path: '/contact' },
 ] as const;
 
-/** Get a nav link scoped to the Navbar <nav> region (avoids Footer collisions). */
+/** Get a nav link scoped to the Navbar <nav> region (avoids Footer collisions).
+ *
+ * Uses the first `<nav>` (the PageShell Navbar, rendered before page content).
+ * The /dev/catalog page renders an additional Navbar demo inside its content
+ * (Issue 7), so there may be multiple `<nav>` elements on that route — the
+ * PageShell one is always first.
+ */
 function getNavLink(label: string): HTMLElement {
-  const nav = screen.getByRole('navigation');
-  return within(nav).getByRole('link', { name: label });
+  const navs = screen.getAllByRole('navigation');
+  return within(navs[0]).getByRole('link', { name: label });
 }
 
 describe('Routing — each route renders the correct page stub (T2.3a)', () => {
