@@ -17,6 +17,21 @@ Object.defineProperty(window, 'matchMedia', {
   })),
 });
 
+// react-router v6's data router constructs an internal `new Request(url, { signal })`
+// during route navigation. Under Vitest's jsdom environment the global `AbortSignal`
+// is not recognized by Node's undici `Request`, which throws
+// "Expected signal to be an instance of AbortSignal" as an unhandled rejection
+// (observed on Node 24). No real network fetches occur in jsdom tests, so we strip
+// the abort signal on the test-only Request constructor so navigation completes
+// cleanly. This is a test-environment shim only — production code is untouched.
+const OriginalRequest = globalThis.Request;
+class TestSafeRequest extends OriginalRequest {
+  constructor(input: RequestInfo | URL, init?: RequestInit) {
+    super(input, init ? { ...init, signal: undefined } : init);
+  }
+}
+globalThis.Request = TestSafeRequest as unknown as typeof Request;
+
 afterEach(() => {
   cleanup();
   localStorage.clear();
