@@ -105,8 +105,9 @@ function useCountUp(target: number, active: boolean, reducedMotion: boolean): nu
       return;
     }
     let rafId = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
+    const start = Date.now();
+    const tick = () => {
+      const now = Date.now();
       const progress = Math.min((now - start) / COUNT_UP_DURATION_MS, 1);
       const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
       setValue(Math.round(eased * target));

@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { act, screen } from '@testing-library/react';
 import { Stats } from '../Stats';
 import { renderWithTheme } from '../../test/test-utils';
@@ -9,8 +9,30 @@ import { renderWithTheme } from '../../test/test-utils';
  * The count-up animation uses requestAnimationFrame + Date.now, so we use fake
  * timers to drive it deterministically. The key a11y assertion is that
  * `prefers-reduced-motion: reduce` renders the final values instantly (AC-07).
+ *
+ * `beforeEach` re-establishes the matchMedia mock because `vi.restoreAllMocks()`
+ * in `afterEach` clears the implementation set in test/setup.ts, which would
+ * otherwise make `window.matchMedia(query)` return `undefined` for tests that
+ * run after a test that installed its own matchMedia spy.
  */
+function mockMatchMedia(matches: boolean) {
+  vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => ({
+    matches,
+    media: query,
+    onchange: null,
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    dispatchEvent: vi.fn(),
+  }));
+}
+
 describe('Stats (T5.2 #260)', () => {
+  beforeEach(() => {
+    mockMatchMedia(false);
+  });
+
   afterEach(() => {
     vi.useRealTimers();
     vi.restoreAllMocks();
@@ -27,16 +49,7 @@ describe('Stats (T5.2 #260)', () => {
 
   it('shows final values immediately when prefers-reduced-motion: reduce (AC-07)', () => {
     vi.useFakeTimers();
-    vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => ({
-      matches: query === '(prefers-reduced-motion: reduce)',
-      media: query,
-      onchange: null,
-      addListener: vi.fn(),
-      removeListener: vi.fn(),
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-      dispatchEvent: vi.fn(),
-    }));
+    mockMatchMedia(true);
     renderWithTheme(<Stats />);
     expect(screen.getByText('2020')).toBeInTheDocument();
     expect(screen.getByText('200+')).toBeInTheDocument();
