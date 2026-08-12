@@ -9,8 +9,12 @@ import type { PricingTier, BillingPeriod } from '../../data/pricing';
 
 /**
  * Nexus PricingCard — tier card with name, price (Monthly/Annual), feature
- * checklist, and CTA. Popular tier highlighted with 2px accent border + badge.
- * No MUI Switch, no "Save 20%", no gradient border (D13, Figma wins).
+ * checklist, and CTA. Popular tier highlighted with 2px accent border +
+ * "Popular Choice" badge + elevated shadow. No MUI Switch, no "Save 20%",
+ * no gradient border (D13, Figma wins).
+ *
+ * Feature rows render `icon-check-circle.svg` for included items and a muted
+ * dash for excluded items (per Figma pricing-cards layout).
  */
 export interface PricingCardProps {
   tier: PricingTier;
@@ -29,15 +33,46 @@ const PricingCardRoot = styled(Card, {
   height: '100%',
   ...(popular && {
     borderWidth: 2,
+    borderStyle: 'solid',
     borderColor: theme.palette.primary.main,
+    // Elevated shadow on the highlighted tier (D13). shadows[2] is reserved
+    // as a stronger elevation than the default card shadows[1]; falls back
+    // to a theme-aware elevated shadow via the sx prop below.
+    boxShadow: theme.shadows[2],
   }),
 }));
 
-const FeatureRow = styled(Box)(({ theme }) => ({
+const FeatureRow = styled(Box, {
+  name: 'NexusPricingFeatureRow',
+  shouldForwardProp: (prop) => prop !== 'included',
+})<{ included?: boolean }>(({ included = true, theme }) => ({
   display: 'flex',
   alignItems: 'center',
   gap: theme.spacing(1),
+  color: included ? theme.palette.text.primary : theme.palette.text.disabled,
 }));
+
+/**
+ * Muted dash icon for excluded features — a 10×10 inline SVG matching the
+ * CheckCircleIcon footprint so the checklist rows align across tiers.
+ * `aria-hidden` because the included/excluded state is already conveyed by
+ * the row text color (sighted users) and the label is the accessible name.
+ */
+function DashIcon() {
+  return (
+    <svg
+      width="10"
+      height="10"
+      viewBox="0 0 10 10"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M2 5H8" stroke="currentColor" strokeWidth={2} strokeLinecap="round" />
+    </svg>
+  );
+}
 
 export function PricingCard({ tier, billing, sx }: PricingCardProps) {
   const price = billing === 'monthly' ? tier.monthlyPrice : tier.annualPrice;
@@ -60,14 +95,27 @@ export function PricingCard({ tier, billing, sx }: PricingCardProps) {
           /{billing === 'monthly' ? 'mo' : 'yr'}
         </Typography>
       </Box>
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, flexGrow: 1 }}>
+      <Box
+        component="ul"
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 1,
+          flexGrow: 1,
+          listStyle: 'none',
+          padding: 0,
+          margin: 0,
+        }}
+      >
         {tier.features.map((feature) => (
-          <FeatureRow key={feature}>
-            <CheckCircleIcon />
-            <Typography variant="body2" sx={{ color: 'text.primary' }}>
-              {feature}
-            </Typography>
-          </FeatureRow>
+          <Box component="li" key={feature.label}>
+            <FeatureRow included={feature.included}>
+              {feature.included ? <CheckCircleIcon /> : <DashIcon />}
+              <Typography variant="body2" sx={{ color: 'inherit' }}>
+                {feature.label}
+              </Typography>
+            </FeatureRow>
+          </Box>
         ))}
       </Box>
       <Button variant={tier.popular ? 'primary' : 'secondary'} fullWidth>
